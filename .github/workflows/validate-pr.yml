@@ -30,9 +30,12 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Validate PR title
-        run: echo "${{ github.event.pull_request.title }}" | npx commitlint
+        # The title goes through an environment variable, never interpolated into the script:
+        # `${{ }}` in `run` would let a title such as `$(...)` or `$VAR` run or expand in the shell.
+        run: printf '%s\n' "$PR_TITLE" | npx commitlint
         env:
           CI: true
+          PR_TITLE: ${{ github.event.pull_request.title }}
 
   test:
     name: Run Tests
