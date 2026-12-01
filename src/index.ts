@@ -1,4 +1,4 @@
-export type { Point, Movement, CuttingTimeOptions, CuttingTimeResult } from './models/index';
+export type { Point, Movement, CuttingTimeOptions, CuttingTimeResult, DxfDrawingUnit } from './models/index';
 export type { ProcessedSVGElement } from './formats/svg/ProcessedSVGElement';
 export type { TechnologySelection } from './technology/TechnologySelection';
 export type { MachineProfileId } from './technology/profiles/MachineProfileId';

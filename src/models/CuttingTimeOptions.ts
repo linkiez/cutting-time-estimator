@@ -1,4 +1,5 @@
 import type { MachineProfileId } from '../technology/profiles/MachineProfileId';
+import type { DxfDrawingUnit } from './DxfDrawingUnit';
 
 /** Process parameters with lengths in mm, feeds in mm/min and durations in seconds. */
 export interface CuttingTimeOptions {
@@ -12,6 +13,8 @@ export interface CuttingTimeOptions {
   optimize?: boolean;
   /** Geometric scale only; never use this to fit measured cycle times. */
   scaleFactor?: number;
+  /** Unit of the DXF coordinates; defaults to `file` (the `$INSUNITS` header). */
+  drawingUnit?: DxfDrawingUnit;
   cuttingSpeed?: number;
   /** Full piercing cycle per contour, including all active stages. */
   pierceTime?: number;

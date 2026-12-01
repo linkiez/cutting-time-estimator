@@ -14,7 +14,8 @@ não são unidos a outros contornos, mesmo se tocarem.
 Blocos ausentes/cíclicos, unidades não suportadas, entidades de corte não
 suportadas, extrusões e geometrias inválidas geram erro. Papel, texto, dimensões,
 pontos e preenchimentos SOLID não são trajetórias de corte.
-Sem unidade declarada assume mm. INSERT respeita base, posição, escala e rotação.
+Sem unidade declarada assume mm. O segundo parâmetro (`drawingUnit`, padrão `file`)
+força `mm` ou `in` e ignora o `$INSUNITS`, para desenhos em mm salvos com cabeçalho imperial. INSERT respeita base, posição, escala e rotação.
 ## Exemplos
 Arco de raio 10 mm e 90° produz aproximadamente 15,707963 mm.
 ## Dependências e integrações

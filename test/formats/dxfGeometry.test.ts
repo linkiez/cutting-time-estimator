@@ -49,6 +49,30 @@ describe('DXF geometry regression', () => {
     expect(result.cutAreaWidth).toBe(25.4);
   });
 
+  it('reads the drawing in mm when told to, whatever the header declares', () => {
+    // Drawn in mm on an imperial template: the header says inches, the geometry is 90 mm.
+    const content = '0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n1\n0\nENDSEC\n' +
+      dxf('0\nLINE\n10\n0\n20\n0\n11\n90\n21\n0\n');
+    const result = calculateCuttingTimeFromDxf(content, { materialThickness: 3, drawingUnit: 'mm' });
+    expect(result.cuttingDistance).toBe(90);
+    expect(result.cutAreaWidth).toBe(90);
+  });
+
+  it('reads the drawing in inches when told to, even without a header', () => {
+    const result = calculateCuttingTimeFromDxf(
+      dxf('0\nLINE\n10\n0\n20\n0\n11\n1\n21\n0\n'),
+      { materialThickness: 3, drawingUnit: 'in' }
+    );
+    expect(result.cuttingDistance).toBe(25.4);
+  });
+
+  it('keeps following the header when the unit is "file"', () => {
+    const content = '0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n1\n0\nENDSEC\n' +
+      dxf('0\nLINE\n10\n0\n20\n0\n11\n1\n21\n0\n');
+    const result = calculateCuttingTimeFromDxf(content, { materialThickness: 3, drawingUnit: 'file' });
+    expect(result.cuttingDistance).toBe(25.4);
+  });
+
   it('joins unordered open contours at either endpoint', () => {
     const result = calculateCuttingTimeFromDxf(dxf(
       '0\nLINE\n10\n10\n20\n0\n11\n20\n21\n0\n0\nLINE\n10\n0\n20\n0\n11\n10\n21\n0\n'

@@ -8,7 +8,7 @@ import { ILwpolylineEntity } from 'dxf-parser/dist/entities/lwpolyline';
 import { IPolylineEntity } from 'dxf-parser/dist/entities/polyline';
 import { calculateDistance } from '../../geometry/calculateDistance';
 import { GEOMETRY_TOLERANCE } from '../../geometry/geometryTolerance';
-import type { Movement, Point } from '../../models/index';
+import type { DxfDrawingUnit, Movement, Point } from '../../models/index';
 
 const TAU = Math.PI * 2;
 type Transform = (point: Point) => Point;
@@ -90,12 +90,12 @@ function connectContours(paths: Point[][]): Movement[] {
  * Converts supported planar DXF geometry to connected millimetre cutting contours.
  * @throws Error for unsupported cutting entities, units, transforms or cyclic blocks.
  */
-export function processDxf(content: string): Movement[] {
+export function processDxf(content: string, drawingUnit: DxfDrawingUnit = 'file'): Movement[] {
   const dxf = new DxfParser().parseSync(content);
   if (!dxf || !dxf.entities) throw new Error('DXF inválido');
   const units: Record<number, number> = { 0: 1, 1: 25.4, 2: 304.8, 4: 1, 5: 10, 6: 1000, 9: 0.0254, 10: 914.4, 13: 0.001, 14: 100 };
   const unitCode = Number(dxf.header?.$INSUNITS ?? 0);
-  const unitScale = units[unitCode];
+  const unitScale = { file: units[unitCode], mm: 1, in: 25.4 }[drawingUnit];
   if (unitScale === undefined) throw new Error(`Unidade DXF não suportada: ${unitCode}`);
   const paths: Point[][] = [];
   function visit(entity: IEntity, transform: Transform, ancestors: string[]): void {
