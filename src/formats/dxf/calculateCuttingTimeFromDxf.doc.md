@@ -11,6 +11,7 @@ String DXF e opções; `CuttingTimeResult`.
 → motor temporal e dimensões escaladas.
 ## Erros e casos-limite
 Propaga erros de geometria/unidades/parâmetros sem retornar um orçamento parcial.
+`options.drawingUnit` é repassado ao `processDxf` (padrão `file`: segue o `$INSUNITS`).
 ## Exemplos
 `calculateCuttingTimeFromDxf(content, { materialThickness: 3, optimize: true })`.
 ## Dependências e integrações

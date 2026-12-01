@@ -337,7 +337,9 @@ o ciclo completo confirmado na máquina. O CSV não é incorporado ao pacote.
 - `kerf` não multiplica comprimento nem tempo. Compensação de contorno deve ser
   feita no CAM; a biblioteca mede a linha central fornecida.
 - DXF sem `$INSUNITS` ou com unidade 0 assume mm. Unidades declaradas suportadas
-  são convertidas antes de `scaleFactor`. O primeiro ponto DXF é o início do
+  são convertidas antes de `scaleFactor`. `drawingUnit: 'mm'` ou `'in'` ignora o
+  cabeçalho (desenho em mm salvo em modelo imperial declara polegadas); o padrão
+  `'file'` segue o `$INSUNITS`. O primeiro ponto DXF é o início do
   trabalho, sem deslocamento inicial desconhecido da máquina.
 - SVG unitless mantém a convenção CAD de 1 unidade = 1 mm. `viewBox` com dimensões
   físicas absolutas define a escala. Com percentuais sem viewport externo,

@@ -12,7 +12,8 @@ ou `hypertherm-hpr400xd` (aço carbono O₂/ar).
 ## Fluxo principal
 O [resolver](../calculation/resolveCuttingParameters.ts) valida opções e aplica referências.
 ## Erros e casos-limite
-`scaleFactor` escala geometria, não calibra tempo. `pierceTime` representa o ciclo
+`drawingUnit` (`file` padrão, `mm`, `in`) define a unidade das coordenadas do DXF e substitui
+o `$INSUNITS` quando o cabeçalho está errado. `scaleFactor` escala geometria, não calibra tempo. `pierceTime` representa o ciclo
 completo por contorno. `setupTimeSec: 0` exclui setup; kerf não multiplica perímetro.
 Talvi exige velocidade de corte e tempo de perfuração (receita) explícitos; rápido, setup e
 aceleração vêm do perfil quando omitidos e podem ser sobrescritos por valores medidos.
